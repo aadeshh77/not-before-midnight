@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not before midnight</title>
+<meta name="description" content="Leave a letter with the owl. It sits on it until midnight where your reader is, and nobody can open it sooner.">
+<meta name="theme-color" content="#0a2f3b">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="There's a letter for you">
+<meta property="og:description" content="An owl is sitting on it until midnight.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://not-before-midnight.vercel.app/">
+<meta property="og:image" content="https://not-before-midnight.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a2f3b'/%3E%3Cpath d='M5 9h22v15H5z' fill='%23e23a30'/%3E%3Cpath d='M5 9h22L16 19z' fill='%23f2604f'/%3E%3Ccircle cx='16' cy='18' r='3.6' fill='%23fdf3e9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="boot">
+
+<div id="hero">
+  <div id="scene" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <svg id="perch"><defs>
+      <radialGradient id="glow"><stop offset=".45" stop-color="#fdeedd" stop-opacity=".5"/><stop offset="1" stop-color="#fdeedd" stop-opacity="0"/></radialGradient>
+      <linearGradient id="moonG" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fffaf1"/><stop offset="1" stop-color="#f0dfcd"/></linearGradient>
+      <linearGradient id="snowG" x2="0" y2="1"><stop style="stop-color:var(--snow)"/><stop offset="1" style="stop-color:var(--snow2)"/></linearGradient>
+      <linearGradient id="chestG" x2="0" y2="1"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#eedccd"/></linearGradient>
+      <linearGradient id="wingG" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#e3a487"/><stop offset="1" stop-color="#b56d55"/></linearGradient>
+      <clipPath id="eyeC"><circle r="18"/></clipPath>
+      <pattern id="liner" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#ffd9cb"/><circle cx="6" cy="6" r="1.8" fill="#e23a30"/><circle cx="17" cy="16" r="1.8" fill="#e23a30"/></pattern>
+      </defs>
+
+      <g id="moon" transform="translate(132 -455)">
+        <circle id="halo" r="330" fill="url(#glow)"/>
+        <circle r="186" fill="url(#moonG)"/>
+        <g fill="#ead6c3"><circle cx="-96" cy="-62" r="25"/><circle cx="88" cy="74" r="33"/><circle cx="62" cy="-104" r="15"/><circle cx="-52" cy="92" r="17"/><circle cx="118" cy="-22" r="11"/></g>
+        <g id="ticks" stroke="#0a2f3b" stroke-linecap="round"></g>
+        <g stroke="#0a2f3b" stroke-linecap="round"><path id="hh" d="M0 16V-88" stroke-width="13"/><path id="mh" d="M0 24V-138" stroke-width="7"/></g>
+        <circle r="11" fill="#e23a30"/>
+      </g>
+
+      <g id="town"></g>
+
+      <g id="chimney" transform="translate(-228 14)">
+        <g id="smoke" fill="var(--snow)"><circle cx="0" cy="-120" r="11"/><circle cx="4" cy="-120" r="14"/><circle cx="-3" cy="-120" r="12"/></g>
+        <path d="M-32 30V-92H32V30Z" fill="var(--near)"/><path d="M8 30V-92H32V30Z" fill="#04161e" opacity=".28"/>
+        <path d="M-32 -64H8M-32 -36H8M-32 -8H8M-14 -92V-64M-2 -64V-36M-18 -36V-8" stroke="var(--far)" stroke-width="3" opacity=".7"/>
+        <path d="M-42 -88C-46 -110 -26 -114 -12 -111C2 -121 24 -117 32 -109C46 -108 46 -92 40 -88Q26 -80 14 -87Q0 -78 -14 -87Q-28 -80 -42 -88Z" fill="var(--snow)"/>
+      </g>
+
+      <path d="M-2600 420C-1300 70-520 0 0 0S1300 70 2600 420V7000H-2600Z" fill="url(#snowG)"/>
+      <path d="M-290 26Q-228 8-176 28Q-232 40-290 26Z" fill="#0a2f3b" opacity=".12"/>
+
+      <ellipse id="shade" cx="14" cy="9" rx="142" ry="13" fill="#0a2f3b" opacity=".26"/>
+      <g id="env">
+        <path d="M-115 -146H115V-4Q115 0 111 0H-111Q-115 0-115 -4Z" fill="#8f1a19"/>
+        <g id="flapO" transform="translate(0 -146) scale(1 0)"><path d="M-115 0L-9 -86Q0 -93 9 -86L115 0Z" fill="#c22c25"/><path d="M-100 0L-7 -76Q0 -82 7 -76L100 0Z" fill="url(#liner)"/></g>
+        <g id="slip"><rect x="-100" y="-138" width="200" height="130" rx="2" fill="#fffdfa"/><path d="M-80 -116H22M-80 -96H72M-80 -76H60M-80 -56H78" stroke="#9fb4b8" stroke-width="3" stroke-linecap="round"/></g>
+        <path d="M-115 -146L-6 -62Q0 -57 6 -62L115 -146V-4Q115 0 111 0H-111Q-115 0-115 -4Z" fill="#e23a30"/>
+        <path d="M115 -146L6 -62L112 0Q115 0 115 -4Z" fill="#cf2f28"/>
+        <path d="M-112 0L-9 -74Q0 -81 9 -74L112 0Z" fill="#e94a3d"/><path d="M-112 0L-9 -74Q0 -81 9 -74L112 0" fill="none" stroke="#b3241f" stroke-width="1.6"/>
+        <g id="flapC" transform="translate(0 -146)"><path d="M-115 4L-9 92Q0 99 9 92L115 4V0H-115Z" fill="#a3201c" opacity=".55"/><path d="M-115 0L-9 86Q0 93 9 86L115 0Z" fill="#f2604f"/><path d="M-115 0H115" stroke="#ff8b79" stroke-width="2"/></g>
+        <g id="wax" transform="translate(0 -62)"><g id="waxIn"><path d="M0 -30C9 -33 17 -25 24 -19C31 -12 29 -3 30 4C30 13 23 19 17 25C10 31 1 28 -7 30C-16 29 -21 21 -27 15C-32 7 -28 -1 -30 -9C-28 -18 -20 -23 -13 -28C-9 -31 -4 -29 0 -30Z" fill="#c9ab99" transform="translate(1.500 3)"/><path d="M0 -30C9 -33 17 -25 24 -19C31 -12 29 -3 30 4C30 13 23 19 17 25C10 31 1 28 -7 30C-16 29 -21 21 -27 15C-32 7 -28 -1 -30 -9C-28 -18 -20 -23 -13 -28C-9 -31 -4 -29 0 -30Z" fill="#fdf3e9"/><circle r="21" fill="#f5e4d6"/><circle r="21" fill="none" stroke="#dcc2b1" stroke-width="2"/><g id="emblem" fill="#c22c25"></g></g></g>
+      </g>
+
+      <g id="owl"><g id="owlIn">
+        <g id="spread" opacity="0"><g id="spL"><path d="M0 0C-60 -84 -190 -104 -262 -44C-236 -40 -226 -30 -222 -18C-200 -20 -188 -8 -184 6C-162 2 -148 14 -144 28C-120 22 -106 34 -102 46C-76 44 -34 52 0 62Z" fill="url(#wingG)"/><path d="M-222 -18C-170 -50 -90 -46 -20 0M-184 6C-140 -20 -80 -16 -20 18M-144 28C-110 8 -70 10 -20 34" fill="none" stroke="#fff1e6" stroke-width="5" stroke-linecap="round" opacity=".7"/></g><g id="spR"><path d="M0 0C60 -84 190 -104 262 -44C236 -40 226 -30 222 -18C200 -20 188 -8 184 6C162 2 148 14 144 28C120 22 106 34 102 46C76 44 34 52 0 62Z" fill="url(#wingG)"/><path d="M222 -18C170 -50 90 -46 20 0M184 6C140 -20 80 -16 20 18M144 28C110 8 70 10 20 34" fill="none" stroke="#fff1e6" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></g>
+        <path d="M-64 -8C-94 -70 -86 -150 -48 -178C-20 -194 20 -194 48 -178C86 -150 94 -70 64 -8C42 10 -42 10 -64 -8Z" fill="url(#chestG)"/>
+        <g fill="#c98a70"><circle cx="-22" cy="-108" r="3"/><circle cx="8" cy="-116" r="3"/><circle cx="30" cy="-98" r="3"/><circle cx="-6" cy="-88" r="3"/><circle cx="-32" cy="-74" r="3"/><circle cx="20" cy="-70" r="3"/><circle cx="-10" cy="-56" r="3"/><circle cx="36" cy="-48" r="3"/><circle cx="-34" cy="-38" r="3"/><circle cx="8" cy="-34" r="3"/></g>
+        <g id="wingL" class="w"><path d="M4 -10C-44 18 -48 108 -6 172C10 142 18 86 12 32Z" fill="url(#wingG)"/><path d="M-22 44C-24 82 -18 116 -4 146M-8 34C-8 72 -4 100 4 122" fill="none" stroke="#fff1e6" stroke-width="4.500" stroke-linecap="round" opacity=".65"/></g>
+        <g id="wingR" class="w"><path d="M-4 -10C44 18 48 108 6 172C-10 142 -18 86 -12 32Z" fill="url(#wingG)"/><path d="M22 44C24 82 18 116 4 146M8 34C8 72 4 100 -4 122" fill="none" stroke="#fff1e6" stroke-width="4.500" stroke-linecap="round" opacity=".65"/></g>
+        <g id="toes" fill="#f0a08a" stroke="#c4705c" stroke-width="1.500"><path d="M-46 -6q-6 0-6 7v8q0 6 6 6t6-6v-8q0-7-6-7zM-32 -6q-6 0-6 7v11q0 6 6 6t6-6v-11q0-7-6-7zM-18 -6q-6 0-6 7v8q0 6 6 6t6-6v-8q0-7-6-7z"/><path d="M46 -6q-6 0-6 7v8q0 6 6 6t6-6v-8q0-7-6-7zM32 -6q-6 0-6 7v11q0 6 6 6t6-6v-11q0-7-6-7zM18 -6q-6 0-6 7v8q0 6 6 6t6-6v-8q0-7-6-7z"/></g>
+        <g transform="translate(0 -158)"><g id="head">
+          <path d="M0 16C-52 16 -86 -14 -84 -52C-82 -94 -44 -114 0 -114S82 -94 84 -52C86 -14 52 16 0 16Z" fill="url(#wingG)"/>
+          <path d="M-30 -112Q0 -96 30 -112Q0 -118 -30 -112Z" fill="#fff1e6" opacity=".5"/>
+          <g id="nape"><path d="M-40 -80Q0 -60 40 -80M-54 -56Q0 -32 54 -56M-50 -30Q0 -6 50 -30" fill="none" stroke="#fff1e6" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+          <g id="face">
+            <path d="M0 -84C-16 -106 -74 -100 -74 -48C-72 -12 -30 6 0 14C30 6 72 -12 74 -48C74 -100 16 -106 0 -84Z" fill="#fffdf9" stroke="#c27a62" stroke-width="4"/>
+            <path d="M0 -78Q-7 -52 -3 -40H3Q7 -52 0 -78Z" fill="#f0d3c3"/>
+            <g transform="translate(-31 -46)"><g clip-path="url(#eyeC)"><circle r="18" fill="#f58f73"/><g id="puL"><circle r="12.500" fill="#04161e"/><circle cx="4.500" cy="-5" r="3.800" fill="#fff"/></g><path id="lidL" d="M-24 -50H24V0Q0 9 -24 0Z" fill="#f0cdbb" stroke="#7d4333" stroke-width="3.500"/></g><circle r="18" fill="none" stroke="#7d4333" stroke-width="2.500"/></g>
+            <g transform="translate(31 -46)"><g clip-path="url(#eyeC)"><circle r="18" fill="#f58f73"/><g id="puR"><circle r="12.500" fill="#04161e"/><circle cx="4.500" cy="-5" r="3.800" fill="#fff"/></g><path id="lidR" d="M-24 -50H24V0Q0 9 -24 0Z" fill="#f0cdbb" stroke="#7d4333" stroke-width="3.500"/></g><circle r="18" fill="none" stroke="#7d4333" stroke-width="2.500"/></g>
+            <path d="M0 -38C10 -32 10 -14 0 -4C-10 -14 -10 -32 0 -38Z" fill="#f0a08a" stroke="#c4705c" stroke-width="2"/>
+          </g>
+        </g></g>
+      </g></g>
+    </svg>
+    <canvas id="snow"></canvas>
+  </div>
+
+  <header>
+    <a id="brand" href="./">Not before <span>midnight</span></a>
+    <button id="sound" type="button" aria-pressed="true">Sound on</button>
+  </header>
+
+  <button id="knock" type="button" hidden><span id="knockT">Try to open the letter</span></button>
+
+  <main>
+    <div id="intro" class="only write">
+      <h1>Leave a letter with the owl</h1>
+      <p>It sits on your letter until midnight where your reader is. Then the moon strikes twelve, the stars spell their name, and the letter opens.</p>
+    </div>
+
+    <form id="write" class="sheet only write" novalidate autocomplete="off">
+      <div class="two">
+        <label>To<input id="to" class="hand" maxlength="40" placeholder="Their name"></label>
+        <label>From<input id="from" class="hand" maxlength="40" placeholder="Your name"></label>
+      </div>
+      <label>Your letter<textarea id="text" class="hand" rows="5" maxlength="4000" placeholder="What should they read first?"></textarea></label>
+      <p id="left" class="small" hidden></p>
+      <fieldset><legend>Opens at midnight</legend><div id="days" class="chips"></div></fieldset>
+      <label id="dateRow" hidden>The day it opens<input id="date" type="date"></label>
+      <label>Where will they be?<select id="tz"></select></label>
+      <fieldset><legend>Seal it with</legend><div id="seals" class="chips"></div></fieldset>
+      <p id="when" class="small" aria-live="polite"></p>
+      <p id="err" role="alert"></p>
+      <button id="give" class="big">Give it to the owl</button>
+    </form>
+
+    <section id="sealed" class="sheet only sealed" tabindex="-1" aria-labelledby="sealedH">
+      <h2 id="sealedH">The owl has it</h2>
+      <p id="sealedT"></p>
+      <button id="copy" type="button" class="big">Copy the link</button>
+      <button id="share" type="button" class="big quiet" hidden>Share it</button>
+      <label class="small">The link<input id="link" readonly></label>
+      <p class="small">Keep a copy of the link. Your letter lives inside it and isn't stored anywhere else.</p>
+      <p id="local" class="small warn" hidden>This page is running on your own computer, so this link only works here. Put the site online first, then make the letter there.</p>
+      <div class="links"><button id="preview" type="button">See what midnight looks like</button><button id="edit" type="button">Edit the letter</button></div>
+    </section>
+
+    <section id="wait" class="only wait show ready" aria-label="Your letter">
+      <p id="say" role="status"></p>
+      <div id="who"><p>A letter for</p><h2 id="name" class="hand"></h2><p id="by"></p></div>
+      <div id="clock" role="timer" aria-live="off"></div>
+      <p id="opens"></p>
+      <div class="links"><button id="remind" type="button">Remind me at midnight</button><button id="unpreview" type="button" hidden>Back to your link</button></div>
+    </section>
+
+    <article id="letter" class="sheet only letter" tabindex="-1">
+      <p id="lTo" class="hand"></p>
+      <div id="lText" class="hand"></div>
+      <p id="lFrom" class="hand"></p>
+      <p id="report" class="small"></p>
+      <div class="links"><button id="reply" type="button">Write one back</button><button id="print" type="button">Print or save</button><button id="done" type="button" hidden>Back to your link</button></div>
+    </article>
+  </main>
+  <button id="skip" type="button" hidden>Skip</button>
+</div>
+
+<section id="how" class="only write sealed">
+  <h2>Why nobody can peek</h2>
+  <div class="cols">
+    <div><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 22H170V108H30Z" fill="#e23a30"/><path d="M30 22L94 70Q100 74 106 70L170 22Z" fill="#f2604f"/><circle cx="100" cy="68" r="17" fill="#fdf3e9"/><path d="M93 68v-6a7 7 0 0 1 14 0v6M91 67h18v11H91z" fill="none" stroke="#c22c25" stroke-width="3"/></svg>
+      <h3>It locks on your device</h3><p>Your letter is encrypted here and packed into the link. It is never uploaded, so the link is the only copy.</p></div>
+    <div><svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="60" r="50" fill="#fdeedd"/><g stroke="#0a2f3b" stroke-linecap="round"><path d="M100 60L78 38" stroke-width="7"/><path d="M100 60L96 22" stroke-width="4"/></g><circle cx="100" cy="60" r="5" fill="#e23a30"/><path d="M34 60a66 66 0 0 1 12-38M166 60a66 66 0 0 0-12-38M14 60a86 86 0 0 1 14-48M186 60a86 86 0 0 0-14-48" stroke="#7fb3b8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <h3>The key doesn't exist yet</h3><p>A public clock run by a group of independent organisations releases a new key every three seconds. Your letter fits only the one from midnight.</p></div>
+    <div><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M44 50H156V114H44Z" fill="#8f1a19"/><path d="M44 50L95 10Q100 6 105 10L156 50Z" fill="#ffd9cb"/><path d="M56 26H144V100H56Z" fill="#fffdfa"/><path d="M68 42H110M68 54H130M68 66H124" stroke="#9fb4b8" stroke-width="4" stroke-linecap="round"/><path d="M44 50L95 86Q100 90 105 86L156 50V114H44Z" fill="#e23a30"/></svg>
+      <h3>Midnight lets it out</h3><p>Their page picks up that key and opens the letter. Digging through the link or changing the date on a phone doesn't help.</p></div>
+  </div>
+  <p class="fine">The names, date and seal are on the outside of the envelope, so anyone with the link can see those. After midnight, anyone with the link can read the letter. Your reader needs to be online to open it.</p>
+</section>
+<footer class="only write sealed"><p>Not before midnight</p><p>Time lock by <a href="https://www.drand.love/">drand</a>, the public randomness beacon.</p><a href="#hero">Back to the owl</a></footer>
+
+<script src="vendor/tlock.js" defer></script>
+<script src="lock.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
